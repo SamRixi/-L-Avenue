@@ -119,3 +119,26 @@ footer p:nth-of-type(-n+2){display:none}
 .home .logo{position:static;opacity:1;box-shadow:none;animation:none}
 @media(max-width:500px){.logo{width:52px;height:35px}.brand{font-size:1.45rem;gap:6px}}
 @media(min-width:1100px){.top .links{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}}
+.soc2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 20px}
+.info .soc2 a{padding:11px 22px;border:1px solid var(--gold);border-radius:30px;background:var(--paper);color:#fff;text-decoration:none}
+body:not(.in-menu) footer .soc2{display:none}
+/* Modern information section */
+body:not(.in-menu){background:#140705 radial-gradient(ellipse at 50% 100vh,#4a160d,transparent 70%)}
+.info{max-width:1040px;padding-top:56px}
+.info h2{margin:0;text-transform:none;letter-spacing:0;font:italic 600 3.2rem "Cormorant Garamond",Amiri,serif}
+.info h2::after{width:56px;height:3px;border-radius:3px}
+#about{max-width:600px;margin:18px auto 0;font-size:1.15rem;line-height:1.7;color:#e9dccd}
+.cards{gap:18px;margin:34px 0 26px}
+.cards>div{padding:28px 18px;border:1px solid #ffd98a2e;border-radius:22px;background:linear-gradient(160deg,#ffffff14,#ffffff05);transition:translate .25s,border-color .25s,box-shadow .25s}
+.cards>div:hover{translate:0 -6px;border-color:#ffd98a;box-shadow:0 18px 40px #0009}
+.ic{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:18px;background:linear-gradient(135deg,#ffd98a,#e0632f);color:#2a0d07;font-size:1.4rem}
+.cards h3{font-size:1.25rem}
+.cards p{margin:10px 0 0;line-height:1.9}
+.cards a{text-decoration:none}.cards a:hover{color:var(--gold)}
+.info .soc2 a{display:inline-flex;align-items:center;gap:9px;border-color:#ffd98a55;background:#ffffff0d;transition:translate .2s,background .2s}
+.info .soc2 a:hover{translate:0 -3px;border-color:transparent}
+.info .soc2 a[href*=instagram]:hover{background:linear-gradient(45deg,#d9731f,#c92a55,#93218f)}
+.info .soc2 a[href*=tiktok]:hover{background:#000}
+.info .soc2 a[href*=facebook]:hover{background:#1264cf}
+.map iframe{height:400px;border:0;border-radius:22px;box-shadow:0 24px 50px #000a}
+#dir{margin-top:20px}
