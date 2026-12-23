@@ -164,3 +164,16 @@ body:not(.in-menu){background:#21140f}
 nav::after{content:"";display:block;height:10px;margin-bottom:-9px;background:conic-gradient(from 45deg,#c9a35a 25%,#7b1c20 0 50%,#c9a35a 0 75%,#7b1c20 0) 0/10px 10px}
 html{touch-action:pan-x pan-y}
 html,body{overflow-x:clip}
+/* One night color from top to bottom, with floating lights */
+body:not(.in-menu){background:#130503}
+.home{background:#130503}
+.home::after{background:linear-gradient(0deg,#130503 6%,#130503d9 30%,#0000 52%)}
+.info{background:transparent;color:#f3e4d2}
+.info::before,.info::after{display:none}
+.info h2{color:#ffe1a1}
+#about{color:#e9dccd}
+footer{background:transparent}
+.lrow .lan::before{background:linear-gradient(#0000,#6b4520)}
+body:not(.in-menu)::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;background-image:radial-gradient(circle at 20% 30%,#ffd27a 0 1.5px,#ff7a1e66 3px,#0000 8px),radial-gradient(circle at 75% 65%,#ffd27a 0 2px,#ff7a1e66 4px,#0000 9px),radial-gradient(circle at 55% 15%,#ffd27a 0 1px,#ff7a1e55 2px,#0000 6px),radial-gradient(circle at 90% 85%,#ffd27a 0 1.5px,#ff7a1e55 3px,#0000 7px);background-size:290px 370px,410px 530px,230px 290px,350px 450px;animation:embers 24s linear infinite}
+@keyframes embers{to{background-position:0 -370px,0 -530px,0 -290px,0 -450px}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none!important}}
