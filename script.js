@@ -233,7 +233,6 @@ function status(){
   $('open').textContent=(open?['Ouvert maintenant','Open now','مفتوح الآن']:['Fermé','Closed','مغلق'])[lang]+' · '+(friday?'16:00–02:00':'11:00–02:00');
 }
 setInterval(status,60000);
-document.querySelector('.bg').src=document.querySelector('.home>img:not(.bg)').src;
 document.querySelectorAll('.open-rdv').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();$('book').click()}));
 
 // Home screen and menu screen, chosen by the address after #

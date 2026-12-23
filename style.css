@@ -73,19 +73,33 @@ h1{margin:8px 0 16px;font:italic 600 clamp(4rem,10vw,8.5rem)/1 "Cormorant Garamo
 [dir=rtl] .copy,[dir=rtl] .top{direction:rtl}
 @keyframes up{from{opacity:0;translate:0 30px}}
 @media(max-width:900px){.links,.tel,.res,.scroll{display:none}.home{display:block;min-height:0}.home>img{position:static;display:block;height:auto;padding-top:62px}.home::after{display:none}.copy{padding:16px 20px 36px}}
-/* Framed layout */
-.home{display:flex;align-items:center;gap:4%;padding:100px 4% 48px;background:#2a0a08}
-.home>img{position:relative;inset:auto;z-index:2;order:2;width:52%;height:auto;border:1px solid #ffd98a;border-radius:18px;box-shadow:16px 16px 0 #ffd98a33,0 30px 60px #000a;animation:bob 5s ease-in-out infinite alternate}
-.home>img.bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;filter:blur(28px);opacity:.5;border:0;border-radius:0;box-shadow:none;animation:none}
-.home::after{display:block;z-index:1;background:radial-gradient(circle at 20% 50%,#6e150fcc,#1c0504f0 75%)}
-.copy{order:1;flex:1;padding:0;max-width:none}
-h1{color:#ffe1a1;font-size:clamp(4rem,8vw,7.5rem)}
+/* Picture background */
+.home{align-items:flex-end;justify-content:center;text-align:center}
+.home>img{object-position:50% 22%}
+.home::after{background:linear-gradient(0deg,#120503 6%,#120503d9 30%,#0000 52%)}
+.copy{max-width:900px;padding:0 20px 30px}
+.eye{display:none}
+h1{margin:0;color:#ffe1a1;font-size:clamp(2.6rem,5vw,4.2rem)}
+#tag{margin:4px 0 10px}.badge{margin:0 0 12px;padding:6px 16px}
 .top{margin:12px 3%;border:1px solid #ffd98a55;border-radius:50px}
 #book,.ghost{border-radius:6px;margin-bottom:8px}
 #book,.langs button.on{background:#ffd98a;border-color:#ffd98a;color:#3a0e08}
 .ghost,.res{border-color:#ffd98a;color:#ffd98a}
-@keyframes bob{to{translate:0 -12px}}
-@media(max-width:900px){.home{flex-direction:column;gap:22px;padding:84px 16px 32px;text-align:center}.home>img{order:0;width:100%;padding:0;animation:none;box-shadow:0 16px 30px #000a}.home>img.bg{height:100%}.copy{order:1;padding:0}.top{margin:8px}}
+/* Tall amber lanterns */
+.lan{display:flex;flex-direction:column;align-items:center;width:var(--w,34px);pointer-events:none;transform-origin:50% 0;animation:swing 5s ease-in-out infinite alternate}
+.lan:nth-child(2){animation-delay:-3s}
+.lan::before{content:"";width:2px;height:var(--cord);background:#140a04}
+.lan::after{content:"";width:100%;height:12px;border-radius:2px 2px 10px 10px;background:#2b170a}
+.lan s{display:block;width:100%;height:var(--h,58px);background:linear-gradient(90deg,#a4560a,#ffbd45 28%,#fff6d4 50%,#ffbd45 72%,#a4560a);box-shadow:0 0 22px 3px #ff9f2a80}
+.lan s::before{content:"";display:block;height:13px;border-block:2px solid #2b170a;background:repeating-linear-gradient(45deg,#2b170a 0 4px,#c4964a 4px 6px,#2b170a 6px 9px)}
+.hl{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hl .lan{position:absolute;top:0;left:2.5%}
+.hl .lan:nth-child(2){left:8%}.hl .lan:nth-child(3){left:auto;right:1%;--w:26px}
+.lrow{display:flex;justify-content:center;gap:56px;margin:-44px 0 24px}.lrow .lan{--w:24px;--h:36px}
+.side{display:none}
+@media(min-width:1250px){body.in-menu .side{display:block}.side .lan{position:fixed;top:0;left:3%;z-index:6}.side .lan:last-child{left:auto;right:3%}}
+@media(max-width:900px){.home{display:block;padding-top:78px}.home>img{position:static;height:auto;padding:0;-webkit-mask-image:linear-gradient(#000 82%,#0000);mask-image:linear-gradient(#000 82%,#0000)}.home::after,.hl{display:none}.copy{margin:auto;padding:4px 18px 30px}.top{margin:8px}}
+@keyframes swing{from{rotate:-1.8deg}to{rotate:1.8deg}}
 /* Two screens: home and menu */
 body:not(.in-menu) nav,body:not(.in-menu) main,body:not(.in-menu) #bar,body.in-menu .home,body.in-menu .info{display:none!important}
 body.in-menu{padding-top:0}
@@ -100,7 +114,8 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 175px)}
 .map iframe{width:100%;height:380px;border:1px solid var(--gold);border-radius:10px}
 footer p:nth-of-type(-n+2){display:none}
 .brand,.mtop span{display:inline-flex;align-items:center;gap:10px}
-.logo{flex:none;width:59px;height:48px;border-radius:10px;background:url(logoo.png) center/cover}
+.logo{flex:none;width:72px;height:48px;background:url(logo.png) center/contain no-repeat}
 /* the home rule for sparks must not reach the logo */
 .home .logo{position:static;opacity:1;box-shadow:none;animation:none}
-@media(max-width:500px){.logo{width:42px;height:34px;border-radius:7px}.brand{font-size:1.45rem;gap:6px}}
+@media(max-width:500px){.logo{width:52px;height:35px}.brand{font-size:1.45rem;gap:6px}}
+@media(min-width:1100px){.top .links{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}}
