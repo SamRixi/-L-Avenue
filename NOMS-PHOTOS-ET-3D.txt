@@ -1,0 +1,106 @@
+PHOTOS : photos/NOM.jpg     MODELES 3D : models/NOM.glb
+
+
+== Entrées ==   photo de la catégorie : photos/cat-entrees.jpg
+Salade césar PM  ->  entrees-salade-cesar-pm
+Camembert pané  ->  entrees-camembert-pane
+Hmiss  ->  entrees-hmiss
+Salade fermière  ->  entrees-salade-fermiere
+Croquettes de viande au miel  ->  entrees-croquettes-de-viande-au-miel
+Salade de poulpe  ->  entrees-salade-de-poulpe
+Nems poulet  ->  entrees-nems-poulet
+Salade césar GM  ->  entrees-salade-cesar-gm
+Raviolis maison au poisson  ->  entrees-raviolis-maison-au-poisson
+Carpaccio de bœuf et copeaux de parmesan  ->  entrees-carpaccio-de-boeuf-et-copeaux-de-parmesan
+Burrata  ->  entrees-burrata
+Foie gras de canard  ->  entrees-foie-gras-de-canard
+Tartine saumon avocat  ->  entrees-tartine-saumon-avocat
+Calamar sauté à l’ail  ->  entrees-calamar-saute-a-l-ail
+
+== Plats ==   photo de la catégorie : photos/cat-plats.jpg
+Chicken burger  ->  plats-chicken-burger
+Burger du chef  ->  plats-burger-du-chef
+Escalope de poulet grillée  ->  plats-escalope-de-poulet-grillee
+Escalope milanaise, crème fromagère  ->  plats-escalope-milanaise-creme-fromagere
+Émincé de poulet aux champignons frais  ->  plats-emince-de-poulet-aux-champignons-frais
+Poulet mariné grillé  ->  plats-poulet-marine-grille
+Escalope de poulet gratinée  ->  plats-escalope-de-poulet-gratinee
+Cordon bleu, crème fromagère  ->  plats-cordon-bleu-creme-fromagere
+Steak & Cheese  ->  plats-steak-cheese
+Poulpe grillé  ->  plats-poulpe-grille
+Sépia en sauce  ->  plats-sepia-en-sauce
+Daurade, cuisson au choix  ->  plats-daurade-cuisson-au-choix
+Risotto aux crevettes  ->  plats-risotto-aux-crevettes
+Assiette du boucher  ->  plats-assiette-du-boucher
+Entrecôte  ->  plats-entrecote
+Noisette d’agneau  ->  plats-noisette-d-agneau
+Tigre qui pleure  ->  plats-tigre-qui-pleure
+Paella  ->  plats-paella
+T-bone de bœuf  ->  plats-t-bone-de-boeuf
+Côte de bœuf  ->  plats-cote-de-boeuf
+
+== Méchouis ==   photo de la catégorie : photos/cat-mechouis.jpg
+Méchoui de bœuf  ->  mechouis-mechoui-de-boeuf
+Méchoui d’agneau au feu de bois  ->  mechouis-mechoui-d-agneau-au-feu-de-bois
+
+== Pizzas ==   photo de la catégorie : photos/cat-pizzas.jpg
+Margherita  ->  pizzas-margherita
+Marinara (sans fromage)  ->  pizzas-marinara-sans-fromage
+Napolitaine  ->  pizzas-napolitaine
+Poulet  ->  pizzas-poulet
+Thon  ->  pizzas-thon
+Végétarienne  ->  pizzas-vegetarienne
+Poulet à la crème  ->  pizzas-poulet-a-la-creme
+Champignons frais  ->  pizzas-champignons-frais
+Poulet fumé  ->  pizzas-poulet-fume
+Viande hachée  ->  pizzas-viande-hachee
+Viande fumée  ->  pizzas-viande-fumee
+Carne  ->  pizzas-carne
+Quatre fromages  ->  pizzas-quatre-fromages
+Orientale  ->  pizzas-orientale
+Fermière  ->  pizzas-fermiere
+Campagnarde  ->  pizzas-campagnarde
+Mexicaine  ->  pizzas-mexicaine
+Buffalo  ->  pizzas-buffalo
+Saumon fumé  ->  pizzas-saumon-fume
+Crevettes  ->  pizzas-crevettes
+Fruits de mer  ->  pizzas-fruits-de-mer
+
+== Pâtes ==   photo de la catégorie : photos/cat-pates.jpg
+Tagliatelle poulet champignons frais  ->  pates-tagliatelle-poulet-champignons-frais
+Spaghetti bolognaise  ->  pates-spaghetti-bolognaise
+Raviolis frais au fromage  ->  pates-raviolis-frais-au-fromage
+Tagliatelle au saumon  ->  pates-tagliatelle-au-saumon
+Linguine scoglio  ->  pates-linguine-scoglio
+
+== Desserts ==   photo de la catégorie : photos/cat-desserts.jpg
+Mousse au chocolat  ->  desserts-mousse-au-chocolat
+Tarte du jour  ->  desserts-tarte-du-jour
+Crème caramel  ->  desserts-creme-caramel
+Crème brûlée vanille  ->  desserts-creme-brulee-vanille
+Tarte au citron meringuée  ->  desserts-tarte-au-citron-meringuee
+Fondant au chocolat  ->  desserts-fondant-au-chocolat
+Tiramisu classique  ->  desserts-tiramisu-classique
+Pavé Nutella banane  ->  desserts-pave-nutella-banane
+Tiramisu Kinder Bueno  ->  desserts-tiramisu-kinder-bueno
+Nougat glacé noix pistache  ->  desserts-nougat-glace-noix-pistache
+Cheesecake Dubai  ->  desserts-cheesecake-dubai
+
+== Mojitos ==   photo de la catégorie : photos/cat-mojitos.jpg
+Classique  ->  mojitos-classique
+Cuba Libre  ->  mojitos-cuba-libre
+Straw  ->  mojitos-straw
+Golden  ->  mojitos-golden
+
+== Boissons ==   photo de la catégorie : photos/cat-boissons.jpg
+Eau minérale  ->  boissons-eau-minerale
+Hamoud blanche  ->  boissons-hamoud-blanche
+Selecto  ->  boissons-selecto
+Coca-Cola 1 L  ->  boissons-coca-cola-1-l
+Jus d’orange pressé  ->  boissons-jus-d-orange-presse
+Cocktail du jour  ->  boissons-cocktail-du-jour
+Red Bull  ->  boissons-red-bull
+Thé infusion  ->  boissons-the-infusion
+Thé maison  ->  boissons-the-maison
+Café expresso  ->  boissons-cafe-expresso
+Café double expresso  ->  boissons-cafe-double-expresso

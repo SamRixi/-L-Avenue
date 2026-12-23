@@ -244,3 +244,40 @@ function route(){
 }
 addEventListener('hashchange',route);
 route();
+
+// Category tiles, dish pictures, 3D and AR
+const ICON={entrees:'leaf',plats:'drumstick-bite',mechouis:'fire',pizzas:'pizza-slice',pates:'bowl-food',desserts:'ice-cream',mojitos:'martini-glass',boissons:'mug-hot'};
+const slug=x=>norm(x).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const pic=(id,file)=>`<span class="fa-solid fa-${ICON[id]}"></span><img src="photos/${file}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
+for(const o of Object.values(orig)){
+  const d=o.name.closest('.d');d.dataset.file=o.k+'-'+slug(o.n[0]);
+  d.insertAdjacentHTML('afterbegin',`<div class="ph">${pic(o.k,d.dataset.file)}<button class="b3"></button></div>`);
+}
+$('menu').insertAdjacentHTML('afterbegin','<div class="tiles">'+Object.keys(CATS).map(k=>`<a class="tile" data-c="${k}" href="#${k}">${pic(k,'cat-'+k)}<b></b><small></small></a>`).join('')+'</div>');
+function words(){
+  document.querySelectorAll('.tile').forEach(t=>{const k=t.dataset.c;t.querySelector('b').textContent=CATS[k][lang];t.querySelector('small').textContent=document.querySelectorAll(`#${k} .d`).length+' '+['choix','choices','اختيار'][lang]});
+  document.querySelectorAll('.b3').forEach(b=>b.textContent=['Voir en 3D','View in 3D','عرض 3D'][lang]);
+  $('cats').textContent=['← Catégories','← Categories','→ الأقسام'][lang];
+  $('arb').textContent=['Voir sur ma table (AR)','See on my table (AR)','شاهده على طاولتي'][lang];
+  $('soon').textContent=['Modèle 3D bientôt disponible.','3D model coming soon.','النموذج ثلاثي الأبعاد قريبا.'][lang];
+  $('v3x').textContent=['Fermer','Close','إغلاق'][lang];
+}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',words));
+words();
+function showCat(){
+  const h=location.hash.slice(1),cat=h in CATS?h:'';
+  if(cat)document.body.dataset.cat=cat;else delete document.body.dataset.cat;
+  document.querySelectorAll('main section').forEach(x=>x.classList.toggle('on',x.id===cat));
+  document.querySelectorAll('.chips a').forEach(a=>a.classList.toggle('on',a.hash==='#'+cat));
+  if(cat||h==='menu'){$('q').value='';$('q').dispatchEvent(new Event('input'));scrollTo({top:0,behavior:'instant'})}
+}
+$('q').addEventListener('input',()=>document.body.classList.toggle('searching',!!$('q').value.trim()));
+addEventListener('hashchange',showCat);
+showCat();
+$('menu').addEventListener('click',e=>{
+  const b=e.target.closest('.b3');if(!b)return;
+  const d=b.closest('.d'),src=`models/${d.dataset.file}.glb`;
+  $('vn').textContent=d.querySelector('.r span').textContent;
+  $('mv').hidden=$('soon').hidden=true;$('mv').removeAttribute('src');$('v3d').showModal();
+  fetch(src,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;$('mv').src=src;$('mv').hidden=false}).catch(()=>{$('soon').hidden=false});
+});
