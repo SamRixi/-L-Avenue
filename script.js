@@ -175,7 +175,7 @@ const UI=[['#tag','Pizza au feu de bois, grillades et méchoui. Restaurant, pizz
 ...[['Nom','Name','الاسم'],['Téléphone','Phone','الهاتف'],['Date','Date','التاريخ'],['Heure','Time','الساعة'],['Personnes','Guests','عدد الأشخاص'],['Remarque','Note','ملاحظة']].map((x,i)=>[`#rdv label:nth-of-type(${i+1}) span`,...x]),
 ['#send','Envoyer sur WhatsApp','Send on WhatsApp','أرسل عبر واتساب'],
 ['#rdv small','La réservation est confirmée seulement après la réponse du restaurant.','Your booking is confirmed only when the restaurant replies.','لا يتأكد الحجز إلا بعد رد المطعم.'],
-['#rdv form button','Retour au menu','Back to menu','العودة إلى القائمة']];
+['#rdv h2','Réservation','Reservation','الحجز']];
 const orig={};
 document.querySelectorAll('section').forEach(x=>x.querySelectorAll('.d').forEach((d,i)=>{
   const name=d.querySelector('.r span'),desc=d.querySelector('small'),[en,ar,ed,ad]=TR[x.id][i];
@@ -221,7 +221,7 @@ $('send').onclick=e=>{
   }
   $('err').textContent=bad;
   if(bad){e.preventDefault();return}
-  const msg=`Bonjour, je souhaite réserver une table.\nNom : ${n}\nTéléphone : ${tel}\nDate : ${date} à ${time}\nPersonnes : ${g}${note?'\nRemarque : '+note:''}`;
+  const msg=`Bonjour, je souhaite réserver une table.\nNom : ${n}\nTéléphone : ${tel}\nDate : ${date} à ${time}${time<'05'?' (après minuit)':''}\nPersonnes : ${g}${note?'\nRemarque : '+note:''}`;
   $('send').href='https://wa.me/213557683797?text='+encodeURIComponent(msg);
 };
 
@@ -242,18 +242,58 @@ function route(){
   document.body.classList.toggle('in-menu',menu);
   if(h in CATS)$(h).scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'});
 }
+// Booking: scroll to choose the day and the time (24 h, opening hours only)
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function times(date){
+  const first=new Date(date+'T12:00').getDay()===5?16:11,day=new Date(date+'T00:00').getTime(),out=[];
+  for(let m=first*60;m<=25*60;m+=30){
+    if(day+m*6e4<Date.now()+18e5)continue;
+    out.push(String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
+  }
+  return out;
+}
+function wheel(box,items,input,after){
+  box.innerHTML=items.map(([v,t])=>`<div class="opt" role="option" data-v="${v}">${t}</div>`).join('');
+  const opts=[...box.children];
+  const pick=i=>{const o=opts[i];if(!o)return;opts.forEach(x=>{x.classList.toggle('sel',x===o);x.setAttribute('aria-selected',x===o)});if(input.value!==o.dataset.v){input.value=o.dataset.v;after?.()}};
+  box.onscroll=()=>{clearTimeout(box.t);box.t=setTimeout(()=>pick(Math.round(box.scrollTop/44)),90)};
+  box.onclick=e=>{const i=opts.indexOf(e.target.closest('.opt'));if(i<0)return;box.scrollTo({top:i*44,behavior:'smooth'});pick(i)};
+  const at=Math.max(0,opts.findIndex(o=>o.dataset.v===input.value));
+  box.scrollTop=at*44;input.value='';pick(at);
+}
+$('book').addEventListener('click',()=>{
+  const now=new Date(),days=[];
+  for(let k=0;days.length<45;k++){
+    const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k),v=iso(d);
+    if(!times(v).length)continue;
+    const text=d.toLocaleDateString(['fr-FR','en-GB','ar-DZ'][lang],{weekday:'long',day:'numeric',month:'long'});
+    const soon=k===0?['Aujourd’hui','Today','اليوم'][lang]:k===1?['Demain','Tomorrow','غدا'][lang]:'';
+    days.push([v,soon?soon+' · '+text:text]);
+  }
+  if(!$('rt').value)$('rt').value='20:00';
+  wheel($('wd'),days,$('rd'),()=>wheel($('wt'),times($('rd').value).map(t=>[t,t<'05'?t+' ('+['après minuit','after midnight','بعد منتصف الليل'][lang]+')':t]),$('rt')));
+});
+
 addEventListener('hashchange',route);
 route();
 
 // Category tiles, dish pictures, 3D and AR
 const ICON={entrees:'leaf',plats:'drumstick-bite',mechouis:'fire',pizzas:'pizza-slice',pates:'bowl-food',desserts:'ice-cream',mojitos:'martini-glass',boissons:'mug-hot'};
 const slug=x=>norm(x).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const pic=(id,file)=>`<span class="fa-solid fa-${ICON[id]}"></span><img src="photos/${file}.jpg" alt="" loading="lazy" onerror="this.remove()">`;
+// A photo in photos/ always wins; otherwise a free illustration photo, otherwise the icon
+const pic=(id,file,alt)=>`<span class="fa-solid fa-${ICON[id]}"></span><img src="photos/${file}.jpg" data-alt="${alt||''}" alt="" loading="lazy" onerror="fall(this)">`;
+function fall(i){const p=i.parentNode;if(i.dataset.alt){p.classList.add('illu');i.src=i.dataset.alt;i.dataset.alt=''}else{p.classList.remove('illu');i.remove()}}
+const U=(n)=>`https://images.unsplash.com/photo-${n}?auto=format&fit=crop&w=500&q=70`,X=(n)=>`https://images.pexels.com/photos/${n}?auto=compress&cs=tinysrgb&w=500`,W='https://pd.w.org/2026/';
+const IMG={salad:U('1505253716362-afaea1d3d1af'),pizza:U('1449785227466-10687c63e194'),pasta:U('1691689115767-1532d12c119f'),juice:U('1650316710473-8b2ecdcd2b10'),steak:X('769289/pexels-photo-769289.jpeg'),meat:X('8694617/pexels-photo-8694617.jpeg'),burger:X('9975765/pexels-photo-9975765.jpeg'),cutlet:X('38050385/pexels-photo-38050385/free-photo-of-delicious-breaded-cutlet-with-french-fries.jpeg'),chicken:X('17568011/pexels-photo-17568011/free-photo-of-french-fries-and-roast-meat.jpeg'),fish:X('8739021/pexels-photo-8739021.jpeg'),sea:X('4175148/pexels-photo-4175148.jpeg'),dessert:W+'06/9176a28f64b16c556.84065501-768x512.jpg',mojito:W+'01/463697a13b2025404.36310553-768x1178.jpeg'};
+const COVER={entrees:'salad',plats:'steak',mechouis:'meat',pizzas:'pizza',pates:'pasta',desserts:'dessert',mojitos:'mojito',boissons:'juice'};
+const RULES=[[/nems/,''],[/burger/,'burger'],[/milanaise|cordon|gratinee/,'cutlet'],[/poulet/,'chicken'],[/ravioli/,'pasta'],[/daurade/,'fish'],[/poulpe|calamar|sepia|crevette|paella/,'sea'],[/steak|entrecote|t-bone|cote|boucher|agneau|tigre/,'steak'],[/salade/,'salad'],[/jus|cocktail/,'juice']];
+const illu=(k,name)=>{if(['pizzas','pates','desserts','mojitos','mechouis'].includes(k))return IMG[COVER[k]];const r=RULES.find(x=>x[0].test(norm(name)));return r&&r[1]?IMG[r[1]]:''};
+function label(){document.querySelectorAll('.ph').forEach(p=>p.dataset.l=['Photo d’illustration','Illustration photo','صورة توضيحية'][lang])}
 for(const o of Object.values(orig)){
-  const d=o.name.closest('.d');d.dataset.file=o.k+'-'+slug(o.n[0]);
-  d.insertAdjacentHTML('afterbegin',`<div class="ph">${pic(o.k,d.dataset.file)}<button class="b3"></button></div>`);
+  const d=o.name.closest('.d');d.dataset.file=o.k+'-'+slug(o.n[0]);if(o.desc)o.name.after(o.desc);
+  d.insertAdjacentHTML('afterbegin',`<div class="ph">${pic(o.k,d.dataset.file,illu(o.k,o.n[0]))}<button class="b3"></button></div>`);
 }
-$('menu').insertAdjacentHTML('afterbegin','<div class="tiles">'+Object.keys(CATS).map(k=>`<a class="tile" data-c="${k}" href="#${k}">${pic(k,'cat-'+k)}<b></b><small></small></a>`).join('')+'</div>');
+$('menu').insertAdjacentHTML('afterbegin','<div class="tiles">'+Object.keys(CATS).map(k=>`<a class="tile" data-c="${k}" href="#${k}">${pic(k,'cat-'+k,IMG[COVER[k]])}<b></b><small></small></a>`).join('')+'</div>');
 function words(){
   document.querySelectorAll('.tile').forEach(t=>{const k=t.dataset.c;t.querySelector('b').textContent=CATS[k][lang];t.querySelector('small').textContent=document.querySelectorAll(`#${k} .d`).length+' '+['choix','choices','اختيار'][lang]});
   document.querySelectorAll('.b3').forEach(b=>b.textContent=['Voir en 3D','View in 3D','عرض 3D'][lang]);
@@ -264,6 +304,11 @@ function words(){
 }
 document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',words));
 words();
+label();
+function hint(){$('rm').placeholder=['Ex. : allergie (noix, gluten…), handicap, fauteuil roulant','E.g. allergy (nuts, gluten…), disability, wheelchair','مثال: حساسية (مكسرات، غلوتين…)، إعاقة، كرسي متحرك'][lang]}
+hint();
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',hint));
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',label));
 function showCat(){
   const h=location.hash.slice(1),cat=h in CATS?h:'';
   if(cat)document.body.dataset.cat=cat;else delete document.body.dataset.cat;

@@ -204,3 +204,18 @@ main .d .r{flex:1;flex-wrap:wrap;justify-content:center;align-content:space-betw
 main .d .r span{width:100%}main .d .r u{display:none}
 main .d small{order:1;padding:6px 10px 0;text-align:center}
 #mv{display:block;width:100%;height:55vh;border-radius:14px;background:radial-gradient(circle,#5a2418,#180705)}
+.ph img{z-index:0}.b3{z-index:2}
+.ph.illu::after{content:attr(data-l);position:absolute;z-index:1;bottom:44px;left:50%;translate:-50%;white-space:nowrap;padding:2px 8px;border-radius:20px;background:#000a;color:#fff;font:400 .65rem Jost,Amiri,sans-serif}
+main .d .r{display:grid;grid-template-columns:1fr auto auto 1fr;grid-template-rows:auto 1fr auto;column-gap:8px;align-items:center}
+main .d .r span{grid-column:1/-1;align-self:start}
+main .d .r small{grid-column:1/-1;grid-row:2;align-self:start;padding:4px 0 8px}
+main .d .r b{grid-column:2;grid-row:3}main .d .r .add{grid-column:3;grid-row:3}
+#rdv .x{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;height:0}
+#rdv .x button{display:grid;place-items:center;flex:none;width:40px;height:40px;margin:-12px -6px 0;padding:0;border:0;border-radius:50%;background:var(--gold);color:#3a1a10;font-size:1.1rem;cursor:pointer}
+#rdv h2{padding:0 30px}
+#rdv textarea{display:block;width:100%;margin:2px 0;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff1;color:#fff;font:inherit;resize:vertical}
+#rdv textarea::placeholder{color:#f3d9c9}
+.wheel{height:134px;margin:4px 0;padding:44px 0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;touch-action:pan-y;border:1px solid var(--line);border-radius:12px;background:#0003;text-align:center;scrollbar-width:none;cursor:pointer}
+.wheel::-webkit-scrollbar{display:none}
+.opt{height:44px;line-height:44px;white-space:nowrap;scroll-snap-align:center;opacity:.55;font-size:1.05rem}
+.opt.sel{margin:0 8px;border-radius:10px;background:var(--gold);color:#3a1a10;font-weight:500;opacity:1}
