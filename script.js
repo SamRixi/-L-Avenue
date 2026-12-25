@@ -256,22 +256,29 @@ function wheel(box,items,input,after){
   box.innerHTML=items.map(([v,t])=>`<div class="opt" role="option" data-v="${v}">${t}</div>`).join('');
   const opts=[...box.children];
   const pick=i=>{const o=opts[i];if(!o)return;opts.forEach(x=>{x.classList.toggle('sel',x===o);x.setAttribute('aria-selected',x===o)});if(input.value!==o.dataset.v){input.value=o.dataset.v;after?.()}};
-  box.onscroll=()=>{clearTimeout(box.t);box.t=setTimeout(()=>pick(Math.round(box.scrollTop/44)),90)};
+  clearTimeout(box.t);box.onscroll=()=>{clearTimeout(box.t);box.t=setTimeout(()=>pick(Math.round(box.scrollTop/44)),90)};
   box.onclick=e=>{const i=opts.indexOf(e.target.closest('.opt'));if(i<0)return;box.scrollTo({top:i*44,behavior:'smooth'});pick(i)};
   const at=Math.max(0,opts.findIndex(o=>o.dataset.v===input.value));
   box.scrollTop=at*44;input.value='';pick(at);
 }
+// Date in three lists: day, month, year (to the end of next year)
+const pickd={d:{value:''},m:{value:''},y:{value:''}};
 $('book').addEventListener('click',()=>{
-  const now=new Date(),days=[];
-  for(let k=0;days.length<45;k++){
-    const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k),v=iso(d);
-    if(!times(v).length)continue;
-    const text=d.toLocaleDateString(['fr-FR','en-GB','ar-DZ'][lang],{weekday:'long',day:'numeric',month:'long'});
-    const soon=k===0?['Aujourd’hui','Today','اليوم'][lang]:k===1?['Demain','Tomorrow','غدا'][lang]:'';
-    days.push([v,soon?soon+' · '+text:text]);
-  }
+  const now=new Date(),loc=['fr-FR','en-GB','ar-DZ'][lang],first=new Date(Math.max(new Date(now.getFullYear(),now.getMonth(),now.getDate()),new Date(2027,0,1)));
+  if(!times(iso(first)).length)first.setDate(first.getDate()+1);
+  const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
   if(!$('rt').value)$('rt').value='20:00';
-  wheel($('wd'),days,$('rd'),()=>wheel($('wt'),times($('rd').value).map(t=>[t,t<'05'?t+' ('+['après minuit','after midnight','بعد منتصف الليل'][lang]+')':t]),$('rt')));
+  wheel($('wy'),range(first.getFullYear(),now.getFullYear()+1).map(y=>[String(y),y]),pickd.y,()=>{
+    const y=+pickd.y.value,same=y===first.getFullYear();
+    wheel($('wm'),range(same?first.getMonth():0,11).map(m=>[String(m),new Date(y,m,1).toLocaleDateString(loc,{month:'long'})]),pickd.m,()=>{
+      const m=+pickd.m.value,from=same&&m===first.getMonth()?first.getDate():1,to=new Date(y,m+1,0).getDate();
+      if(+pickd.d.value>to)pickd.d.value=String(to);
+      wheel($('wd'),range(from,to).map(d=>[String(d),new Date(y,m,d).toLocaleDateString(loc,{weekday:'short'})+' '+d]),pickd.d,()=>{
+        $('rd').value=iso(new Date(y,m,+pickd.d.value));
+        wheel($('wt'),times($('rd').value).map(t=>[t,t<'05'?t+' ('+['après minuit','after midnight','بعد منتصف الليل'][lang]+')':t]),$('rt'));
+      });
+    });
+  });
 });
 
 addEventListener('hashchange',route);
