@@ -205,7 +205,6 @@ main .d .r span{width:100%}main .d .r u{display:none}
 main .d small{order:1;padding:6px 10px 0;text-align:center}
 #mv{display:block;width:100%;height:55vh;border-radius:14px;background:radial-gradient(circle,#5a2418,#180705)}
 .ph img{z-index:0}.b3{z-index:2}
-.ph.illu::after{content:attr(data-l);position:absolute;z-index:1;bottom:44px;left:50%;translate:-50%;white-space:nowrap;padding:2px 8px;border-radius:20px;background:#000a;color:#fff;font:400 .65rem Jost,Amiri,sans-serif}
 main .d .r{display:grid;grid-template-columns:1fr auto auto 1fr;grid-template-rows:auto 1fr auto;column-gap:8px;align-items:center}
 main .d .r span{grid-column:1/-1;align-self:start}
 main .d .r small{grid-column:1/-1;grid-row:2;align-self:start;padding:4px 0 8px}
@@ -219,3 +218,6 @@ main .d .r b{grid-column:2;grid-row:3}main .d .r .add{grid-column:3;grid-row:3}
 .wheel::-webkit-scrollbar{display:none}
 .opt{height:44px;line-height:44px;white-space:nowrap;scroll-snap-align:center;opacity:.55;font-size:1.05rem}
 .opt.sel{margin:0 8px;border-radius:10px;background:var(--gold);color:#3a1a10;font-weight:500;opacity:1}
+/* 3D button sits under the photo */
+.ph .b3{top:calc(100% + 10px);bottom:auto}
+main .d .r{padding-top:56px}

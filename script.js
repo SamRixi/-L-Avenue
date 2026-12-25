@@ -170,7 +170,7 @@ const UI=[['#tag','Pizza au feu de bois, grillades et méchoui. Restaurant, pizz
 ['#sheet p','Montrez cette liste au serveur.','Show this list to the waiter.','اعرض هذه القائمة على النادل.'],
 ['#sheet form button','Retour au menu','Back to menu','العودة إلى القائمة'],
 ['footer p:nth-of-type(2)','@LavenueRestaurant.Alger\n108 bis Bois des Cars 2, Dely Ibrahim\nSamedi à jeudi 11h–02h, vendredi 16h–02h','@LavenueRestaurant.Alger\n108 bis Bois des Cars 2, Dely Ibrahim\nSaturday to Thursday 11:00–02:00, Friday 16:00–02:00','@LavenueRestaurant.Alger\n108 bis Bois des Cars 2، دالي إبراهيم\nمن السبت إلى الخميس 11:00–02:00، الجمعة 16:00–02:00'],
-['footer small','Version de démonstration. Plats et prix à confirmer par le restaurant.','Demo version. Dishes and prices to be confirmed by the restaurant.','نسخة تجريبية. الأطباق والأسعار تحتاج إلى تأكيد المطعم.'],
+
 ['#rdv h2','Réservation','Reservation','الحجز'],
 ...[['Nom','Name','الاسم'],['Téléphone','Phone','الهاتف'],['Date','Date','التاريخ'],['Heure','Time','الساعة'],['Personnes','Guests','عدد الأشخاص'],['Remarque','Note','ملاحظة']].map((x,i)=>[`#rdv label:nth-of-type(${i+1}) span`,...x]),
 ['#send','Envoyer sur WhatsApp','Send on WhatsApp','أرسل عبر واتساب'],
@@ -288,7 +288,7 @@ const IMG={salad:U('1505253716362-afaea1d3d1af'),pizza:U('1449785227466-10687c63
 const COVER={entrees:'salad',plats:'steak',mechouis:'meat',pizzas:'pizza',pates:'pasta',desserts:'dessert',mojitos:'mojito',boissons:'juice'};
 const RULES=[[/nems/,''],[/burger/,'burger'],[/milanaise|cordon|gratinee/,'cutlet'],[/poulet/,'chicken'],[/ravioli/,'pasta'],[/daurade/,'fish'],[/poulpe|calamar|sepia|crevette|paella/,'sea'],[/steak|entrecote|t-bone|cote|boucher|agneau|tigre/,'steak'],[/salade/,'salad'],[/jus|cocktail/,'juice']];
 const illu=(k,name)=>{if(['pizzas','pates','desserts','mojitos','mechouis'].includes(k))return IMG[COVER[k]];const r=RULES.find(x=>x[0].test(norm(name)));return r&&r[1]?IMG[r[1]]:''};
-function label(){document.querySelectorAll('.ph').forEach(p=>p.dataset.l=['Photo d’illustration','Illustration photo','صورة توضيحية'][lang])}
+function label(){document.querySelectorAll('.ph').forEach(p=>p.dataset.l=['Photo non contractuelle','For illustration only','صورة توضيحية'][lang])}
 for(const o of Object.values(orig)){
   const d=o.name.closest('.d');d.dataset.file=o.k+'-'+slug(o.n[0]);if(o.desc)o.name.after(o.desc);
   d.insertAdjacentHTML('afterbegin',`<div class="ph">${pic(o.k,d.dataset.file,illu(o.k,o.n[0]))}<button class="b3"></button></div>`);
