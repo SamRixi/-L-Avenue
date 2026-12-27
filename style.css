@@ -24,8 +24,6 @@ h2::after{content:"";display:block;width:90px;height:1px;background:var(--gold);
 .r u{flex:1;min-width:10px;border-bottom:2px dotted var(--line)}
 .r b{white-space:nowrap;color:var(--gold)}
 .d small{display:block;font:italic 600 1.05rem "Cormorant Garamond",Amiri,Georgia,serif}
-footer{margin:0 auto;text-align:center;padding:8px 16px 32px;color:var(--gold)}
-footer a{display:inline-block;padding:11px 26px;border-radius:30px;background:var(--paper);border:1px solid var(--gold);color:#fff;text-decoration:none}
 [hidden]{display:none!important}
 @keyframes zoom{from{transform:scale(1.18)}}
 @keyframes rise{15%{opacity:1}to{translate:30px -220px;opacity:0}}
@@ -40,7 +38,6 @@ dialog::backdrop{background:#000b}
 #list li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dotted var(--line)}
 #list span{flex:1}
 dialog form button{width:100%;padding:12px;border:0;border-radius:30px;background:var(--gold);color:#3a1a10;font:500 1rem Jost,Amiri,sans-serif}
-footer{padding-bottom:90px}
 .chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .r{font-size:1.45rem}.d small{font-size:1.2rem}.r b,#total{direction:ltr;unicode-bidi:isolate}
 .btn{display:inline-block;margin-top:12px;padding:11px 24px;border:0;border-radius:30px;background:var(--gold);color:#3a1a10;font:500 1rem Jost,Amiri,sans-serif;text-decoration:none;cursor:pointer}
@@ -112,7 +109,6 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 175px)}
 .cards h3{margin:0;color:var(--gold);font:600 1.3rem "Playfair Display",Amiri,serif}
 .cards a{color:#fff}
 .map iframe{width:100%;height:380px;border:1px solid var(--gold);border-radius:10px}
-footer p:nth-of-type(-n+2){display:none}
 .brand,.mtop span{display:inline-flex;align-items:center;gap:10px}
 .logo{flex:none;width:72px;height:48px;background:url(logo.png) center/contain no-repeat}
 /* the home rule for sparks must not reach the logo */
@@ -121,7 +117,6 @@ footer p:nth-of-type(-n+2){display:none}
 @media(min-width:1100px){.top .links{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}}
 .soc2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 20px}
 .info .soc2 a{padding:11px 22px;border:1px solid var(--gold);border-radius:30px;background:var(--paper);color:#fff;text-decoration:none}
-body:not(.in-menu) footer .soc2{display:none}
 /* Modern information section */
 body:not(.in-menu){background:#140705 radial-gradient(ellipse at 50% 100vh,#4a160d,transparent 70%)}
 .info{max-width:1040px;padding-top:56px}
@@ -172,7 +167,6 @@ body:not(.in-menu){background:#130503}
 .info::before,.info::after{display:none}
 .info h2{color:#ffe1a1}
 #about{color:#e9dccd}
-footer{background:transparent}
 .lrow .lan::before{background:linear-gradient(#0000,#6b4520)}
 body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;background-image:radial-gradient(circle at 20% 30%,#ffd27a 0 1.5px,#ff7a1e66 3px,#0000 8px),radial-gradient(circle at 75% 65%,#ffd27a 0 2px,#ff7a1e66 4px,#0000 9px),radial-gradient(circle at 55% 15%,#ffd27a 0 1px,#ff7a1e55 2px,#0000 6px),radial-gradient(circle at 90% 85%,#ffd27a 0 1.5px,#ff7a1e55 3px,#0000 7px);background-size:290px 370px,410px 530px,230px 290px,350px 450px;animation:embers 24s linear infinite}
 @keyframes embers{to{background-position:0 -370px,0 -530px,0 -290px,0 -450px}}
@@ -246,3 +240,24 @@ h2::after,.info h2::after{width:290px;max-width:90%;height:22px;border-radius:0;
 body.in-menu:not([data-cat]):not(.searching) #mtitle{display:block;margin:24px 0 0;text-transform:none;letter-spacing:0;font:italic 600 2.8rem "Cormorant Garamond",Amiri,serif}
 #mtitle::before{content:"Menu"}
 [dir=rtl] #mtitle::before{content:"القائمة"}
+
+/* "← Categories" sits under "← Home", clear of the side lantern */
+body[data-cat] #cats{display:block;width:fit-content;margin:0 0 8px;margin-inline-start:max(12px,calc((100% - 900px)/2 + 12px))}
+
+/* Show "← Menu" in place of the script's "← Categories" */
+#cats{font-size:0}
+#cats::before{content:"← Menu";font-size:1rem}
+[dir=rtl] #cats::before{content:"→ القائمة"}
+
+/* Three-column footer */
+.ft{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:32px;max-width:1100px;margin:0 auto;padding:48px 16px 90px;border-top:1px solid var(--brass);text-align:center;color:#f3e4d2}
+.ft h3{margin:0 0 14px;color:var(--gold);font:italic 700 1.7rem "Cormorant Garamond",Amiri,serif}
+.ft p{margin:0 0 12px;line-height:1.9}
+.ft a{color:#f3e4d2;text-underline-offset:4px}.ft a:hover{color:var(--gold)}
+.ft .ft-brand{display:flex;justify-content:center;align-items:center;gap:10px;direction:ltr;color:var(--gold);font:italic 700 2.6rem "Cormorant Garamond",serif}
+.ft-soc{display:flex;justify-content:center;gap:12px;margin-bottom:14px}
+.ft .ft-soc a{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--brass);border-radius:50%;color:var(--gold);font-size:1.2rem}
+.ft-res{padding:0;border:0;background:none;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.ft .en,.ft .ar{display:none}
+body:has([data-l=en].on) .ft :is(.fr,.ar),body:has([data-l=ar].on) .ft :is(.fr,.en){display:none}
+body:has([data-l=en].on) .ft .en,body:has([data-l=ar].on) .ft .ar{display:inline}
