@@ -173,7 +173,7 @@ const UI=[['#tag','Pizza au feu de bois, grillades et méchoui. Restaurant, pizz
 
 ['#rdv h2','Réservation','Reservation','الحجز'],
 ...[['Nom','Name','الاسم'],['Téléphone','Phone','الهاتف'],['Date','Date','التاريخ'],['Heure','Time','الساعة'],['Personnes','Guests','عدد الأشخاص'],['Remarque','Note','ملاحظة']].map((x,i)=>[`#rdv label:nth-of-type(${i+1}) span`,...x]),
-['#send','Envoyer sur WhatsApp','Send on WhatsApp','أرسل عبر واتساب'],
+['#send','Confirmer la réservation','Confirm booking','تأكيد الحجز'],
 ['#rdv small','La réservation est confirmée seulement après la réponse du restaurant.','Your booking is confirmed only when the restaurant replies.','لا يتأكد الحجز إلا بعد رد المطعم.'],
 ['#rdv h2','Réservation','Reservation','الحجز']];
 const orig={};
@@ -210,20 +210,35 @@ setLang(saved);
 const now=new Date();
 $('rd').min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 $('book').onclick=()=>{$('err').textContent='';$('rdv').showModal()};
-$('send').onclick=e=>{
-  const [n,tel,date,time,g,note]=['rn','rp','rd','rt','rg','rm'].map(i=>$(i).value.trim());
-  let bad='';
-  if(!n||!tel||!date||!time||!(g>0))bad=['Remplissez tous les champs.','Please fill in all fields.','املأ كل الخانات.'][lang];
-  else{
-    const [h,m]=time.split(':').map(Number),min=h*60+m,friday=new Date(date+'T12:00').getDay()===5;
-    if(date<$('rd').min)bad=['Choisissez une date à venir.','Choose a future date.','اختر تاريخا قادما.'][lang];
-    else if(min>120&&min<(friday?960:660))bad=['Le restaurant est fermé à cette heure.','The restaurant is closed at that time.','المطعم مغلق في هذه الساعة.'][lang];
-  }
-  $('err').textContent=bad;
-  if(bad){e.preventDefault();return}
-  const msg=`Bonjour, je souhaite réserver une table.\nNom : ${n}\nTéléphone : ${tel}\nDate : ${date} à ${time}${time<'05'?' (après minuit)':''}\nPersonnes : ${g}${note?'\nRemarque : '+note:''}`;
-  $('send').href='https://wa.me/213557683797?text='+encodeURIComponent(msg);
+// The booking goes to the restaurant through api/reserve, on the server
+let booking;
+const say=a=>a[lang],step=s=>{$('send').hidden=s!=='form';$('ask').hidden=s!=='ask'};
+$('send').onclick=()=>{
+  const [name,phone,date,time,guests,note]=['rn','rp','rd','rt','rg','rm'].map(i=>$(i).value.trim());
+  const bad=!name||phone.replace(/\D/g,'').length<9||!date||!time||!(guests>0);
+  $('done').textContent='';
+  $('err').textContent=bad?say(['Remplissez votre nom, votre téléphone et les autres champs.','Please fill in your name, phone and the other fields.','املأ الاسم والهاتف وباقي الخانات.']):'';
+  if(bad)return;
+  booking={name,phone,date,time,guests,note};
+  $('q2').textContent=say(['Confirmer votre réservation ?','Confirm your booking?','هل تؤكد حجزك؟'])+' '+date+' · '+time+' · '+guests+' '+say(['pers.','guests','أشخاص']);
+  $('yes').textContent=say(['Oui','Yes','نعم']);$('no').textContent=say(['Non','No','لا']);
+  step('ask');
 };
+$('no').onclick=()=>step('form');
+$('yes').onclick=async()=>{
+  $('yes').disabled=true;
+  try{
+    const r=await fetch('api/reserve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(booking)});
+    if(!r.ok||!(await r.json()).ok)throw 0;
+    step('done');
+    $('done').textContent=say(['Votre réservation va être examinée. Le restaurant vous appellera pour la confirmer.','Your booking will be reviewed. The restaurant will call you to confirm it.','ستتم مراجعة حجزك. سيتصل بك المطعم لتأكيده.']);
+  }catch(e){
+    step('form');
+    $('done').textContent=say(['L’envoi a échoué. Appelez le 020 301 857.','Sending failed. Please call 020 301 857.','تعذر الإرسال. اتصل على 020301857.']);
+  }
+  $('yes').disabled=false;
+};
+$('book').addEventListener('click',()=>{step('form');$('done').textContent=''});
 
 // Open or closed, using Algiers time
 function status(){
@@ -256,10 +271,10 @@ function wheel(box,items,input,after){
   box.innerHTML=items.map(([v,t])=>`<div class="opt" role="option" data-v="${v}">${t}</div>`).join('');
   const opts=[...box.children];
   const pick=i=>{const o=opts[i];if(!o)return;opts.forEach(x=>{x.classList.toggle('sel',x===o);x.setAttribute('aria-selected',x===o)});if(input.value!==o.dataset.v){input.value=o.dataset.v;after?.()}};
-  clearTimeout(box.t);box.onscroll=()=>{clearTimeout(box.t);box.t=setTimeout(()=>pick(Math.round(box.scrollTop/44)),90)};
-  box.onclick=e=>{const i=opts.indexOf(e.target.closest('.opt'));if(i<0)return;box.scrollTo({top:i*44,behavior:'smooth'});pick(i)};
+  clearTimeout(box.t);box.onscroll=()=>{clearTimeout(box.t);box.t=setTimeout(()=>pick(Math.round(box.scrollTop/32)),90)};
+  box.onclick=e=>{const i=opts.indexOf(e.target.closest('.opt'));if(i<0)return;box.scrollTo({top:i*32,behavior:'smooth'});pick(i)};
   const at=Math.max(0,opts.findIndex(o=>o.dataset.v===input.value));
-  box.scrollTop=at*44;input.value='';pick(at);
+  box.scrollTop=at*32;input.value='';pick(at);
 }
 // Date in three lists: day, month, year (to the end of next year)
 const pickd={d:{value:''},m:{value:''},y:{value:''}};
