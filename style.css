@@ -268,3 +268,9 @@ body[data-cat] #cats{display:block;width:fit-content;margin:0 0 8px;margin-inlin
 :is(.ft,#priv) :is(.en,.ar){display:none}
 body:has([data-l=en].on) :is(.ft,#priv) :is(.fr,.ar),body:has([data-l=ar].on) :is(.ft,#priv) :is(.fr,.en){display:none}
 body:has([data-l=en].on) :is(.ft,#priv) .en,body:has([data-l=ar].on) :is(.ft,#priv) .ar{display:inline}
+
+/* "About us" in place of the script's "Contact" */
+#n4{font-size:0}
+#n4::before{content:"À propos";font-size:.85rem;letter-spacing:.1em}
+body:has([data-l=en].on) #n4::before{content:"About us"}
+body:has([data-l=ar].on) #n4::before{content:"من نحن";letter-spacing:0}
